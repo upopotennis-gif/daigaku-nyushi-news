@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>大学入試 新着情報（2027年度入学）</title>
+<style>
+:root{
+  --bg:#fff; --ink:#2a2a2a; --sub:#5f6368; --line:#dcdfe3; --soft:#f3f5f7;
+  --main:#1f4e79; --main-soft:#e6eef6; --accent:#b4441c; --accent-soft:#fbeee8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Helvetica Neue","Segoe UI","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;
+  font-size:17px;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:26px;line-height:1.35;margin:0 0 4px;color:var(--main);font-weight:700}
+.lead{margin:0;color:var(--sub);font-size:15px}
+.status{margin:16px 0 0;padding:12px 16px;background:var(--soft);border-radius:6px;font-size:15px}
+.status b{font-weight:700}
+.filters{margin:24px 0 8px;display:grid;gap:12px}
+.cats{display:flex;flex-wrap:wrap;gap:8px}
+.cats button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}
+select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:0 12px;border:1px solid var(--line);
+  border-radius:6px;background:var(--bg);color:var(--ink)}
+h2{font-size:20px;margin:40px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--main);color:var(--main)}
+h3.day{font-size:16px;margin:28px 0 4px;color:var(--sub);font-weight:700}
+h3.day .n{font-weight:400;margin-left:8px}
+ul.list{list-style:none;margin:0;padding:0}
+ul.list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
+.univ{font-weight:700}
+.tag{font-size:14px;padding:1px 8px;border-radius:4px;background:var(--main-soft);color:var(--main);white-space:nowrap}
+.tag.kinkyu{background:var(--accent);color:#fff;font-weight:700}
+.tag.gokaku{background:var(--accent-soft);color:var(--accent)}
+.pub{color:var(--sub);font-size:14px}
+a{color:var(--main)}
+a.ttl{display:block;margin-top:4px;font-size:17px;line-height:1.55;text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:44px}
+.sum{margin:4px 0 0;font-size:15.5px;line-height:1.7}
+.empty{padding:20px 0;color:var(--sub)}
+.more{font:inherit;font-size:16px;min-height:44px;margin:20px 0 0;padding:0 16px;width:100%;
+  border:1px solid var(--line);background:var(--soft);border-radius:6px;color:var(--ink);cursor:pointer}
+.unis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0 16px;list-style:none;margin:0;padding:0}
+.unis a{display:flex;align-items:center;min-height:44px;font-size:16px}
+.kind{font-size:15px;font-weight:700;margin:16px 0 0;color:var(--sub)}
+.note{margin-top:40px;padding:16px;background:var(--soft);border-radius:6px;font-size:15px}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>大学入試 新着情報</h1>
+  <p class="lead">2027年度入学（2026年度実施）の入試について、大学の公式サイトに出たお知らせを毎晩まとめています。</p>
+  <div class="status" id="status"></div>
+
+  <div class="filters">
+    <div class="cats" id="cats" role="group" aria-label="種類でしぼる"></div>
+    <select id="univ" aria-label="大学でしぼる"></select>
+  </div>
+
+  <div id="list"></div>
+
+  <h2>大学ごとの入試ページ</h2>
+  <div id="unis"></div>
+
+  <div class="note">
+    <p><b>出願や手続の前に、必ず大学の公式ページと募集要項で確かめてください。</b></p>
+    <p>機械で集めているため、見落としや遅れがあります。見出しをタップすると大学の公式ページが開きます。</p>
+  </div>
+</div>
+<script>
+const D = {"items": [{"id": "272403552ed1b695", "univ": "神奈川大学", "title": "2027年度 給費生試験の志願者速報を公開", "url": "https://www.kanagawa-u.ac.jp/admissions/news/article0105_04908", "date": "2026-11-30", "found": "2026-11-30", "cat": "一般・共テ", "summary": "給費生試験（12月20日実施）の11月30日時点の志願者数を公開。出願は12月3日（消印有効）まで。速報は随時更新される。"}, {"id": "2e3d03239400dc47", "univ": "日本大学", "title": "2027年度一般選抜を受験する方へ", "url": "https://www.nihon-u.ac.jp/admission-news/20261127-6004.html", "date": "2026-11-27", "found": "2026-11-30", "cat": "一般・共テ", "summary": "一般選抜の試験当日の注意点と、不正行為の取扱いを掲載。大学は「必ず確認してください」としている。"}, {"id": "979e071a1fd7ef3e", "univ": "成城大学", "title": "【合格者発表】2027年度総合型選抜・二次試験（経済学部）", "url": "https://www.seijo.ac.jp/exam/cvt4qu000001bosb.html", "date": "2026-11-26", "found": "2026-11-30", "cat": "合格発表・手続", "summary": "発表済み（11月26日10時から）。WEB出願サイトの合否照会ページで確認。合格通知書・入学手続要項はマイページからダウンロード（郵送なし）。"}, {"id": "7b6c1662eabdb66f", "univ": "慶應義塾大学", "title": "2027年度一般選抜要項公開（11月26日更新）", "url": "https://www.keio.ac.jp/ja/admissions/faculty/news/20261106-01/", "date": "2026-11-26", "found": "2026-11-30", "cat": "一般・共テ", "summary": "一般選抜要項を公開（11月6日）。11月26日に「入学に必要な費用」が追加された。"}, {"id": "52675ece47c9a1e1", "univ": "獨協大学", "title": "合格発表について【総合型選抜、学校推薦型選抜】12月3日（木）9:00〜", "url": "https://nyushi.dokkyo.ac.jp/news/9935", "date": "2026-11-25", "found": "2026-11-30", "cat": "合格発表・手続", "summary": "総合型選抜・学校推薦型選抜の合格発表は12月3日（木）9時から。対象の方式と確認方法は大学のページで。"}, {"id": "660f8a90cfd67771", "univ": "國學院大學", "title": "11月25日（水）の合格発表について", "url": "https://www.kokugakuin.ac.jp/news/437142", "date": "2026-11-25", "found": "2026-11-30", "cat": "合格発表・手続", "summary": "発表済み。公募制自己推薦（AO型）第2次選考などの結果を11月25日12時に発表。Web出願のマイページで確認する。"}, {"id": "25fde2d7d461a3dc", "univ": "神奈川大学", "title": "【2027年度入学試験】大規模災害に対する入試対応について", "url": "https://www.kanagawa-u.ac.jp/admissions/news/article0105_02710", "date": "2026-11-24", "found": "2026-11-30", "cat": "一般・共テ", "summary": "被災した受験生への措置の案内（試験の変更ではない）。災害救助法が適用された地域で被災した場合、入学検定料の免除などを申請できる。対象地域は随時更新。"}, {"id": "adbb5660ba5bdc15", "univ": "鶴見大学", "title": "11月24日（火）より2027年度入試の出願受付を開始【文学部・短期大学部】", "url": "https://support.tsurumi-u.ac.jp/information/10615/", "date": "2026-11-22", "found": "2026-11-30", "cat": "一般・共テ", "summary": "文学部・短期大学部で出願受付が始まった（歯学部も受付中）。方式ごとの期間は募集要項で確認を。"}, {"id": "785a15b9b78a23e5", "univ": "東海大学", "title": "特待生試験 プレトク 出願受付開始", "url": "https://www.u-tokai.ac.jp/news-admissions/1376332", "date": "2026-11-20", "found": "2026-11-30", "cat": "一般・共テ", "summary": "出願は12月1日（火）23:59まで。出願書類の郵送は12月3日（木）必着。"}, {"id": "3109aac67029ef5d", "univ": "成城大学", "title": "【合格者発表】2027年度総合型選抜・二次試験（文芸学部）", "url": "https://www.seijo.ac.jp/exam/cvt4qu000001boqk.html", "date": "2026-11-20", "found": "2026-11-30", "cat": "合格発表・手続", "summary": "発表済み（11月20日10時から）。WEB出願サイトの合否照会ページで確認。合格通知書・入学手続要項はマイページからダウンロード（郵送なし）。"}], "unis": [{"name": "お茶の水女子大学", "kind": "国立", "page": "https://www.ao.ocha.ac.jp/"}, {"name": "東京学芸大学", "kind": "国立", "page": "https://www.u-gakugei.ac.jp/nyushi/gakubu/index.html"}, {"name": "横浜国立大学", "kind": "国立", "page": "https://www.ynu.ac.jp/exam/"}, {"name": "千葉大学", "kind": "国立", "page": "https://www.chiba-u.ac.jp/admissions/"}, {"name": "一橋大学", "kind": "国立", "page": "https://juken.hit-u.ac.jp/"}, {"name": "筑波大学", "kind": "国立", "page": "https://ac.tsukuba.ac.jp/"}, {"name": "京都教育大学", "kind": "国立", "page": "https://www.kyokyo-u.ac.jp/admission/"}, {"name": "東京藝術大学", "kind": "国立", "page": "https://admissions.geidai.ac.jp/"}, {"name": "神奈川大学", "kind": "私立", "page": "https://www.kanagawa-u.ac.jp/admissions/"}, {"name": "國學院大學", "kind": "私立", "page": "https://www.kokugakuin.ac.jp/admission"}, {"name": "明治大学", "kind": "私立", "page": "https://www.meiji.ac.jp/exam/"}, {"name": "立教大学", "kind": "私立", "page": "https://www.rikkyo.ac.jp/admissions/"}, {"name": "駒澤大学", "kind": "私立", "page": "https://www.komazawa-u.ac.jp/exam/"}, {"name": "専修大学", "kind": "私立", "page": "https://www.senshu-u.ac.jp/admission/"}, {"name": "早稲田大学", "kind": "私立", "page": "https://www.waseda.jp/inst/admission/"}, {"name": "青山学院大学", "kind": "私立", "page": "https://www.aoyama.ac.jp/admission/"}, {"name": "日本大学", "kind": "私立", "page": "https://www.nihon-u.ac.jp/admission_info/"}, {"name": "東洋大学", "kind": "私立", "page": "https://www.toyo.ac.jp/nyushi/"}, {"name": "中央大学", "kind": "私立", "page": "https://www.chuo-u.ac.jp/admission/"}, {"name": "学習院大学", "kind": "私立", "page": "https://www.univ.gakushuin.ac.jp/admissions/"}, {"name": "明治学院大学", "kind": "私立", "page": "https://www.meijigakuin.ac.jp/admission/"}, {"name": "成蹊大学", "kind": "私立", "page": "https://www.seikei.ac.jp/university/s-net/"}, {"name": "慶應義塾大学", "kind": "私立", "page": "https://www.keio.ac.jp/ja/admissions/"}, {"name": "成城大学", "kind": "私立", "page": "https://admission.seijo.ac.jp/"}, {"name": "玉川大学", "kind": "私立", "page": "https://www.tamagawa.jp/uni_admission/"}, {"name": "昭和女子大学", "kind": "私立", "page": "https://www.swu.ac.jp/admission/"}, {"name": "法政大学", "kind": "私立", "page": "https://nyushi.hosei.ac.jp/"}, {"name": "上智大学", "kind": "私立", "page": "https://adm.sophia.ac.jp/jpn/"}, {"name": "文教大学", "kind": "私立", "page": "https://www.bunkyo.ac.jp/admission/"}, {"name": "東海大学", "kind": "私立", "page": "https://www.u-tokai.ac.jp/examination-admissions/"}, {"name": "武蔵大学", "kind": "私立", "page": "https://www.musashi.ac.jp/admissions/"}, {"name": "日本女子大学", "kind": "私立", "page": "https://www.jwu.ac.jp/unv/admission/"}, {"name": "東京造形大学", "kind": "私立", "page": "https://www.zokei.ac.jp/admission/"}, {"name": "国立音楽大学", "kind": "私立", "page": "https://www.kunitachi.ac.jp/admission/"}, {"name": "帝京大学", "kind": "私立", "page": "https://www.teikyo-u.ac.jp/applicants"}, {"name": "獨協大学", "kind": "私立", "page": "https://nyushi.dokkyo.ac.jp/"}, {"name": "桜美林大学", "kind": "私立", "page": "https://www.obirin.ac.jp/prospective/undergraduate_applicants.html"}, {"name": "大東文化大学", "kind": "私立", "page": "https://www.daito.ac.jp/admission/"}, {"name": "実践女子大学", "kind": "私立", "page": "https://www.jissen.ac.jp/admission_guidance/"}, {"name": "東京音楽大学", "kind": "私立", "page": "https://www.tokyo-ondai.ac.jp/examinee/exam"}, {"name": "多摩美術大学", "kind": "私立", "page": "https://www.tamabi.ac.jp/admissions/"}, {"name": "武蔵野大学", "kind": "私立", "page": "https://www.musashino-u.ac.jp/admission/"}, {"name": "亜細亜大学", "kind": "私立", "page": "https://www.asia-u.ac.jp/admissions/"}, {"name": "鶴見大学", "kind": "私立", "page": "https://support.tsurumi-u.ac.jp/"}], "last": {"at": "15:03", "by": "mac", "candidates": 23, "checked": 44, "date": "2026-11-30", "failed": [], "total": 44}};
+const CATS = ["すべて","一般・共テ","合格発表・手続","緊急"];
+const TAGCLS = {"緊急":"kinkyu","合格発表・手続":"gokaku"};
+let cat = "すべて", univ = "", showAll = false;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const wd = "日月火水木金土";
+function dlabel(s){ const d = new Date(s + "T00:00:00+09:00"); return (d.getMonth()+1) + "月" + d.getDate() + "日（" + wd[d.getDay()] + "）"; }
+function short(s){ if(!s) return ""; const p = s.split("-"); return (+p[1]) + "/" + (+p[2]); }
+
+(function status(){
+  const el = document.getElementById("status"), L = D.last;
+  if(!L){ el.textContent = "まだ巡回していません。"; return; }
+  let t = "最終確認 <b>" + dlabel(L.date) + " " + esc(L.at || "") + "</b>　<span style=\"white-space:nowrap\">" + L.checked + "／" + L.total + " 大学を確認</span>";
+  if(L.failed && L.failed.length) t += "<br>今回読めなかった大学：" + L.failed.map(esc).join("、") + "（公式ページを直接見てください）";
+  el.innerHTML = t;
+})();
+
+(function filters(){
+  const c = document.getElementById("cats");
+  CATS.forEach(n => { const b = document.createElement("button"); b.type = "button"; b.textContent = n;
+    b.setAttribute("aria-pressed", n === cat); b.onclick = () => { cat = n; showAll = false;
+      c.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.textContent === cat)); render(); };
+    c.appendChild(b); });
+  const s = document.getElementById("univ");
+  const cnt = {}; D.items.forEach(i => cnt[i.univ] = (cnt[i.univ]||0) + 1);
+  s.innerHTML = '<option value="">すべての大学</option>' + D.unis.map(u =>
+    '<option value="' + esc(u.name) + '">' + esc(u.name) + (cnt[u.name] ? "（" + cnt[u.name] + "）" : "") + "</option>").join("");
+  s.onchange = () => { univ = s.value; showAll = false; render(); };
+})();
+
+function render(){
+  const el = document.getElementById("list");
+  let its = D.items.filter(i => (cat === "すべて" || i.cat === cat) && (!univ || i.univ === univ));
+  if(!its.length){ el.innerHTML = '<p class="empty">この条件のお知らせは、まだありません。</p>'; return; }
+  const days = [...new Set(its.map(i => i.found))];
+  const LIMIT = 7, shown = showAll ? days : days.slice(0, LIMIT);
+  let h = "";
+  shown.forEach(d => {
+    const g = its.filter(i => i.found === d);
+    h += '<h3 class="day">' + dlabel(d) + ' に見つけたお知らせ<span class="n">' + g.length + '件</span></h3><ul class="list">';
+    g.forEach(i => {
+      h += '<li><div class="meta"><span class="univ">' + esc(i.univ) + '</span><span class="tag ' + (TAGCLS[i.cat]||"") + '">' + esc(i.cat) + '</span>'
+        + (i.date ? '<span class="pub">大学の掲載日 ' + short(i.date) + '</span>' : '') + '</div>'
+        + '<a class="ttl" href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a>'
+        + (i.summary ? '<p class="sum">' + esc(i.summary) + '</p>' : '') + '</li>';
+    });
+    h += "</ul>";
+  });
+  if(!showAll && days.length > LIMIT) h += '<button class="more" type="button" id="more">それより前のお知らせも見る</button>';
+  el.innerHTML = h;
+  const m = document.getElementById("more"); if(m) m.onclick = () => { showAll = true; render(); };
+}
+render();
+
+(function unis(){
+  const el = document.getElementById("unis"); let h = "";
+  ["国立","公立","私立"].forEach(k => { const g = D.unis.filter(u => u.kind === k); if(!g.length) return;
+    h += '<p class="kind">' + k + '</p><ul class="unis">' + g.map(u =>
+      '<li><a href="' + esc(u.page) + '" target="_blank" rel="noopener">' + esc(u.name) + '</a></li>').join("") + "</ul>"; });
+  el.innerHTML = h;
+})();
+</script>
+</body>
+</html>
