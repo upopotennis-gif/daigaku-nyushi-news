@@ -46,6 +46,7 @@ universities.json の大学ごとに、WebSearch で「<大学名> 入試 お知
 新着が0件でも、最終確認の日時を更新するために出す。
 
 ## 4. 知らせる
+- **新着のメールは自動**：`data/items.json` が増えた push のたびに、GitHub Actions（`.github/workflows/notify.yml`）が新着分だけを本人の Gmail に自分宛てで送る。巡回側からメールは送らない（二重になる）。宛先とアプリパスワードはリポジトリの Secrets（MAIL_ADDRESS / GMAIL_APP_PASSWORD）
 - 新着があった日だけ通知する。文面は「大学入試 新着N件（うち緊急M件）：大学名、大学名…」。生徒の名前・学校名は書かない
 - `data/runs.json` の failed に同じ大学が3晩続いたら、通知に「〇〇大学が読めなくなっています」と足す（ページの作り替えの可能性。universities.json の直しは本人と相談）
 - 「作り替え?」と出た大学（一度に25件を超えて増えた）は候補にしていない。通知に一言足す
