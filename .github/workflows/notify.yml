@@ -1,0 +1,26 @@
+name: 新着をメールで知らせる
+on:
+  push:
+    branches: [main]
+    paths: [data/items.json]
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 直近の巡回分をテスト送信する
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 .github/scripts/notify.py
+        env:
+          BEFORE: ${{ github.event.before }}
+          TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+          MAIL_ADDRESS: ${{ secrets.MAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
