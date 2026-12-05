@@ -43,5 +43,14 @@
   "date": "2026-12-04",
   "failed": [],
   "total": 44
+ },
+ {
+  "at": "21:13",
+  "by": "mac",
+  "candidates": 4,
+  "checked": 44,
+  "date": "2026-12-05",
+  "failed": [],
+  "total": 44
  }
 ]
