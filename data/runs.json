@@ -207,5 +207,14 @@
    "神奈川大学"
   ],
   "total": 44
+ },
+ {
+  "at": "21:45",
+  "by": "mac",
+  "candidates": 20,
+  "checked": 44,
+  "date": "2026-12-18",
+  "failed": [],
+  "total": 44
  }
 ]
