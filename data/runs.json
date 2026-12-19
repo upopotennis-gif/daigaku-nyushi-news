@@ -270,5 +270,14 @@
    "鶴見大学"
   ],
   "total": 44
+ },
+ {
+  "at": "21:26",
+  "by": "mac",
+  "candidates": 21,
+  "checked": 44,
+  "date": "2026-12-19",
+  "failed": [],
+  "total": 44
  }
 ]
