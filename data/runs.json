@@ -288,5 +288,16 @@
   "date": "2026-12-20",
   "failed": [],
   "total": 44
+ },
+ {
+  "at": "21:05",
+  "by": "mac",
+  "candidates": 19,
+  "checked": 43,
+  "date": "2026-12-21",
+  "failed": [
+   "獨協大学"
+  ],
+  "total": 44
  }
 ]
