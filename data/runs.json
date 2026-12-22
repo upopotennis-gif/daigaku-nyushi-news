@@ -299,5 +299,14 @@
    "獨協大学"
   ],
   "total": 44
+ },
+ {
+  "at": "22:30",
+  "by": "mac",
+  "candidates": 14,
+  "checked": 44,
+  "date": "2026-12-22",
+  "failed": [],
+  "total": 44
  }
 ]
