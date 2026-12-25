@@ -326,5 +326,14 @@
   "date": "2026-12-24",
   "failed": [],
   "total": 44
+ },
+ {
+  "date": "2026-12-25",
+  "by": "cloud",
+  "at": "23:13",
+  "checked": 44,
+  "total": 44,
+  "candidates": 0,
+  "failed": []
  }
 ]
