@@ -328,12 +328,21 @@
   "total": 44
  },
  {
-  "date": "2026-12-25",
-  "by": "cloud",
-  "at": "23:13",
+  "at": "22:30",
+  "by": "mac",
+  "candidates": 33,
   "checked": 44,
-  "total": 44,
+  "date": "2026-12-25",
+  "failed": [],
+  "total": 44
+ },
+ {
+  "at": "23:13",
+  "by": "cloud",
   "candidates": 0,
-  "failed": []
+  "checked": 44,
+  "date": "2026-12-25",
+  "failed": [],
+  "total": 44
  }
 ]
